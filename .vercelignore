@@ -1,0 +1,3 @@
+# arquivos que nao precisam ir para o deploy
+README.md
+.gitignore

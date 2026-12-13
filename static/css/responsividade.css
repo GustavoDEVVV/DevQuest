@@ -1,0 +1,73 @@
+/* ===== responsividade e preferencias do usuario ===== */
+
+@media (min-width: 600px) {
+  .sb {
+    margin: 10px auto 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lp-nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .lp-nav .lk {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .bob {
+    animation: none!important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp.cur {
+    animation: none!important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none!important;
+    transition: none!important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch,
+  .ch *,
+  .bp.atk {
+    animation: none!important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb img,
+  .bb.batk img {
+    animation: none!important;
+  }
+}
+
+@media (max-width: 560px) {
+  .hd,
+  .sheet {
+    grid-template-columns: 1fr;
+  }
+
+  .stg {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .hc img {
+    display: none;
+  }
+
+  .hc {
+    max-width: calc(100vw - 250px);
+  }
+}

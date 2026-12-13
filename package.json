@@ -1,0 +1,12 @@
+{
+  "name": "devquest",
+  "version": "1.0.0",
+  "description": "RPG de aprendizado em programação em pixel art (HTML, CSS e JavaScript puro)",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "keywords": ["rpg", "programacao", "pixel-art", "educacao"],
+  "license": "MIT"
+}

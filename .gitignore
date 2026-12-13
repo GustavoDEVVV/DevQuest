@@ -1,0 +1,15 @@
+# dependencias
+node_modules/
+
+# vercel
+.vercel/
+
+# sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# variaveis de ambiente (quando ligar o backend)
+.env
+.env.*

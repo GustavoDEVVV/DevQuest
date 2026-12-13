@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#211B38" />
+    <meta
+      name="description"
+      content="DevQuest: aprenda programação como num RPG de aventura. Explore o mundo, vença chefes e vire Mestre do Código, do HTML ao Java."
+    />
+
+    <!-- compartilhamento em redes sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DevQuest — RPG de aprendizado em programação" />
+    <meta
+      property="og:description"
+      content="Missões, batalhas contra chefes, XP, níveis e um mundo 3D em pixel art para estudar programação."
+    />
+
+    <!-- link das fontes (Press Start 2P e Pixelify Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- link do favicon -->
+    <link rel="icon" type="image/png" href="./assents/icons/Favicon.png" />
+
+    <!-- link dos estilos -->
+    <link rel="stylesheet" href="./static/css/style.css" />
+    <link rel="stylesheet" href="./static/css/responsividade.css" />
+    <title>DevQuest — RPG de aprendizado em programação</title>
+  </head>
+  <body>
+    <!-- cabeçalho do app (aparece nas telas internas, depois do login) -->
+    <header id="hd"></header>
+
+    <!-- conteúdo principal: o javascript desenha a tela atual aqui -->
+    <main id="app"></main>
+
+    <!-- avisos rápidos (xp, conquistas, erros) -->
+    <div id="toasts" aria-live="polite"></div>
+
+    <noscript>Ative o JavaScript para jogar o DevQuest.</noscript>
+
+    <!-- biblioteca 3d do mundo (three.js) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- scripts do projeto (a ordem importa) -->
+    <script src="./static/js/utilitarios.js"></script>
+    <script src="./static/js/servicos.js"></script>
+    <script src="./static/js/assets.js"></script>
+    <script src="./static/js/dados.js"></script>
+    <script src="./static/js/progresso.js"></script>
+    <script src="./static/js/personagem.js"></script>
+    <script src="./static/js/mundo3d.js"></script>
+    <script src="./static/js/batalha.js"></script>
+    <script src="./static/js/telas.js"></script>
+    <script src="./static/js/script.js"></script>
+  </body>
+</html>
