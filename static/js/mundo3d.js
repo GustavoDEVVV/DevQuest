@@ -143,7 +143,7 @@ function pinsHtml() {
     });
   });
   const ci = c ? RG.findIndex(r => r.id == c.r) : 7, cd = c ? PD(ci, c.id.slice(-1) - 1) : RD[7];
-  return h + `<div class='gpl' data-d='${f(cd)}' data-h='11.4'>${chr(S.color, 72, 'wk')}</div>`;
+  return h + `<div class='gpl' data-d='${f(cd)}' data-h='11.4'>${chr(S.color, 104, 'wk')}</div>`;
 }
 // liga o three.js, o arrastar para girar, o zoom e o loop de desenho
 function gInit() {

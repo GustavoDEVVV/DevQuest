@@ -38,7 +38,7 @@ document.addEventListener('click', e => {
       PCF[k] = n;
     }
     document.querySelectorAll(`[data-act=pk][data-k=${k}]`).forEach(b => b.setAttribute('aria-pressed', b == t));
-    $('#pv').innerHTML = chr(PC, 'clamp(60px,12vw,150px)', 'wk');
+    $('#pv').innerHTML = chr(PC, 'clamp(100px,17vw,210px)', 'wk');
     $('#mas').innerHTML = mascot(PC);
     return;
   }
@@ -68,7 +68,7 @@ document.addEventListener('click', e => {
   if (a == 'pick') {
     PC = t.dataset.c;
     $('#mas').innerHTML = mascot(PC);
-    $('#pv').innerHTML = chr(PC, 'clamp(60px,12vw,150px)', 'wk');
+    $('#pv').innerHTML = chr(PC, 'clamp(100px,17vw,210px)', 'wk');
     document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b == t));
     return;
   }

@@ -1143,98 +1143,68 @@ body.mp main {
   border-width: 4px;
 }
 
-/* ===== personagem em pixel art e animacoes ===== */
-
-.ch {
+/* ===== personagem em pixel art (folhas de sprite) ===== */
+/* cada folha tem 5 quadros por linha e 4 linhas: 0 parado, 1 andando, 2 correndo, 3 pulando */
+.sp {
   position: relative;
-  aspect-ratio: 36/62;
+  width: calc(56 * var(--u));
+  height: calc(96 * var(--u));
+  flex: none;
   image-rendering: pixelated;
-  animation: idl 1.2s steps(2) infinite;
 }
 
-.ch img {
+.sp i {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-size: calc(56 * 5 * var(--u)) calc(96 * 4 * var(--u));
+  background-position: 0 calc(var(--r, 0) * 96 * var(--u) * -1);
+  animation: spf var(--d, 1.4s) steps(5) infinite;
+}
+
+.sp.wk { --r: 1; --d: .75s; }
+.sp.rn { --r: 2; --d: .5s; }
+.sp.jp { --r: 3; --d: .9s; }
+.sp.hurt { --r: 3; }
+.sp.hurt i,
+.sp.st i { animation: none; }
+
+@keyframes spf {
+  to { background-position-x: calc(56 * 5 * var(--u) * -1); }
 }
 
 .bs {
+  position: relative;
   overflow: hidden;
   display: inline-block;
   vertical-align: middle;
   flex: none;
 }
 
-.bs {
-  position: relative;
-}
-
-.bs img {
+.bs .sp {
   position: absolute;
   left: 0;
-  top: 0;
-  display: block;
-  image-rendering: pixelated;
 }
 
-.lu {
-  position: absolute;
-  inset: 0;
-}
+
+
+
+
+
+
 
 .tab[aria-pressed=true] {
   background: #7957D5;
   color: #fff;
 }
 
-@keyframes idl {
-  50% {
-    transform: translateY(-1.5%);
-  }
-}
 
-@keyframes bu {
-  0%,
-  49% {
-    transform: none;
-  }
 
-  50%,
-  100% {
-    transform: translateY(-1.8%);
-  }
-}
 
-@keyframes lf {
-  0%,
-  49% {
-    transform: none;
-  }
 
-  50%,
-  100% {
-    transform: translateY(-3.5%);
-  }
-}
 
-.ch.wk {
-  animation: none;
-}
 
-.ch.wk .lu {
-  animation: bu .5s steps(1) infinite;
-}
-
-.ch.wk .ll {
-  animation: lf .5s steps(1) infinite;
-}
-
-.ch.wk .lr {
-  animation: lf .5s steps(1) infinite;
-  animation-delay: -.25s;
-}
 
 .bp {
   width: auto;
@@ -1251,7 +1221,7 @@ body.mp main {
 }
 
 .gpl {
-  margin-top: -52px;
+  margin-top: -74px;
 }
 
 .pv {
@@ -1263,6 +1233,7 @@ body.mp main {
 
 .bt {
   --u: clamp(2px,min(.9vw,.8vh),3.4px);
+  --bu: clamp(2px,min(.9vw,.8vh),3.4px);
 }
 
 .bscn {

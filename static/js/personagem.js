@@ -17,13 +17,23 @@ const HC = [ '#6b3f21', '#2a2230', '#e0b35a', '#b8452b' ];
 const PCF = { g: 'm', s: 0, h: 0 };
 const ci = c => Math.max(0, COLS.indexOf(c));
 const cfg = () => S ? { g: S.g || 'm', s: S.sk || 0, h: S.hr || 0, c: ci(S.color) } : { ...PCF, c: ci(PC) };
-const chr = (c, h, m) => {
-  const f = cfg(), q = CH[f.g];
-  return `<div class='ch ${m || ''}' style='height:${typeof h == 'number' ? h + 'px' : h}' role='img' aria-label='Personagem'><img class='ll' src='${q.l}' alt=''><img class='lr' src='${q.r}' alt=''><div class='lu'><img src='${q.b[f.s]}' alt=''><img src='${q.o[f.c]}' alt=''><img src='${q.h[f.h]}' alt=''></div></div>`;
+// junta as camadas do personagem de acordo com as escolhas
+const camadasPersonagem = f => {
+  const l = [];
+  if (f.g == 'f') l.push(SPR.cabeloTras[f.h]);
+  l.push(SPR.base, SPR.pele[f.s], SPR.roupa[f.c], SPR.cabelo[f.h]);
+  return l.map(u => `<i style="background-image:url(${u})"></i>`).join('');
 };
+// personagem de corpo inteiro. h = altura (numero em px ou valor css)
+// m = animacao: '' parado, 'wk' andando, 'rn' correndo, 'jp' pulando, 'hurt' machucado
+const chr = (c, h, m) => {
+  const f = cfg();
+  return `<div class='sp ${m || ''}' style='--u:calc((${typeof h == 'number' ? h + 'px' : h}) / ${SPR.fh})' role='img' aria-label='Personagem'>${camadasPersonagem(f)}</div>`;
+};
+// busto (rosto e ombros) para o menu e o cabecalho
 const av = (c, s = 80) => {
-  const f = cfg(), q = CH[f.g];
-  return `<div class='bs' style='width:${s}px;height:${s}px' role='img' aria-label='Avatar'>${[q.b[f.s], q.o[f.c], q.h[f.h]].map(u => `<img src='${u}' alt='' style='width:${s}px'>`).join('')}</div>`;
+  const f = cfg(), u = s / SPR.fw;
+  return `<div class='bs' style='width:${s}px;height:${s}px' role='img' aria-label='Avatar'><div class='sp st' style='--u:${u.toFixed(3)}px;top:${(-SPR.bust * u).toFixed(1)}px'>${camadasPersonagem(f)}</div></div>`;
 };
 const ico = (i, c) => {
   const r = SP[i];

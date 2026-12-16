@@ -37,8 +37,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ch,
-  .ch *,
+  .sp i,
   .bp.atk {
     animation: none!important;
   }

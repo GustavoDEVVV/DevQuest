@@ -1,49 +1,18 @@
 // ===== caminhos das imagens (personagens, chefes, icones, itens e medalhas) =====
 
-const CH = {
-  m: {
-    b: [
-      'assents/personagens/m/corpo-0.png',
-      'assents/personagens/m/corpo-1.png',
-      'assents/personagens/m/corpo-2.png'
-    ],
-    o: [
-      'assents/personagens/m/roupa-0.png',
-      'assents/personagens/m/roupa-1.png',
-      'assents/personagens/m/roupa-2.png',
-      'assents/personagens/m/roupa-3.png'
-    ],
-    h: [
-      'assents/personagens/m/cabelo-0.png',
-      'assents/personagens/m/cabelo-1.png',
-      'assents/personagens/m/cabelo-2.png',
-      'assents/personagens/m/cabelo-3.png'
-    ],
-    l: 'assents/personagens/m/perna-esq.png',
-    r: 'assents/personagens/m/perna-dir.png'
-  },
-  f: {
-    b: [
-      'assents/personagens/f/corpo-0.png',
-      'assents/personagens/f/corpo-1.png',
-      'assents/personagens/f/corpo-2.png'
-    ],
-    o: [
-      'assents/personagens/f/roupa-0.png',
-      'assents/personagens/f/roupa-1.png',
-      'assents/personagens/f/roupa-2.png',
-      'assents/personagens/f/roupa-3.png'
-    ],
-    h: [
-      'assents/personagens/f/cabelo-0.png',
-      'assents/personagens/f/cabelo-1.png',
-      'assents/personagens/f/cabelo-2.png',
-      'assents/personagens/f/cabelo-3.png'
-    ],
-    l: 'assents/personagens/f/perna-esq.png',
-    r: 'assents/personagens/f/perna-dir.png'
-  }
+// personagem: folhas de sprite com 5 quadros por linha (parado, andando, correndo, pulando)
+// as camadas se somam: base + pele + roupa + cabelo (e cabelo de tras so na menina)
+const SPR = {
+  fw: 56,
+  fh: 96,
+  bust: 33,
+  base: 'assents/personagens/base.png',
+  pele: [ 'assents/personagens/pele-0.png', 'assents/personagens/pele-1.png', 'assents/personagens/pele-2.png' ],
+  roupa: [ 'assents/personagens/roupa-0.png', 'assents/personagens/roupa-1.png', 'assents/personagens/roupa-2.png', 'assents/personagens/roupa-3.png' ],
+  cabelo: [ 'assents/personagens/cabelo-0.png', 'assents/personagens/cabelo-1.png', 'assents/personagens/cabelo-2.png', 'assents/personagens/cabelo-3.png' ],
+  cabeloTras: [ 'assents/personagens/cabelo-tras-0.png', 'assents/personagens/cabelo-tras-1.png', 'assents/personagens/cabelo-tras-2.png', 'assents/personagens/cabelo-tras-3.png' ]
 };
+
 // cada chefe: [imagem, largura, altura]
 const BOSS = {
   vila1: [ 'assents/chefes/vila-1.png', 33, 35 ],

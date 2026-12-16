@@ -6,7 +6,8 @@ Feito com **HTML, CSS e JavaScript puro** (sem build), pronto para hospedar no V
 
 ## Funcionalidades
 
-- Landing page com criador de personagem (menino ou menina, pele, cabelo e cor do moletom)
+- Landing page com criador de personagem (menino ou menina, 3 tons de pele, 4 cabelos e 4 cores de casaco)
+- Personagem animado em pixel art: parado, andando, correndo e pulando
 - Mundo em 3D (three.js): arraste para girar, use a roda ou a pinça para dar zoom
 - 8 regiões desbloqueadas em ordem, cada uma com 3 missões e um chefe diferente por atividade (24 chefes)
 - Batalha em pixel art: acertar tira vida do chefe, errar tira a sua, e no final aparecem os erros com explicação
@@ -29,7 +30,7 @@ devquest/
 │   ├── icons/          favicon
 │   ├── itens/          equipamentos
 │   ├── medalhas/       conquistas
-│   └── personagens/    camadas do personagem (m e f)
+│   └── personagens/    folhas de sprite do personagem (base, pele, roupa e cabelo)
 └── static/
     ├── css/
     │   ├── style.css
@@ -48,3 +49,68 @@ devquest/
 ```
 
 A ordem dos scripts no `index.html` importa, porque os arquivos compartilham as mesmas variáveis.
+
+## Rodando no seu computador
+
+Não precisa instalar nada. Abra a pasta no VS Code e use o **Live Server**, ou rode:
+
+```bash
+npx serve .
+```
+
+Depois acesse o endereço que aparecer no terminal (normalmente `http://localhost:3000`).
+
+## Subindo para o GitHub
+
+```bash
+git init
+git add .
+git commit -m "feat: primeira versão do DevQuest"
+git branch -M main
+git remote add origin https://github.com/SEU-USUARIO/devquest.git
+git push -u origin main
+```
+
+## Deploy no Vercel
+
+1. Suba o projeto no GitHub (passo acima).
+2. No [Vercel](https://vercel.com/new), clique em **Add New → Project** e importe o repositório.
+3. Em **Framework Preset** deixe **Other**. Não precisa de *Build Command* nem de *Output Directory*, porque o site é estático.
+4. Clique em **Deploy**. A cada `git push` na `main` o Vercel publica uma nova versão.
+
+Pelo terminal também funciona:
+
+```bash
+npm i -g vercel
+vercel        # preview
+vercel --prod # produção
+```
+
+O `vercel.json` já configura URLs limpas, cache das imagens e cabeçalhos de segurança básicos.
+
+## Personagens e animações
+
+O personagem é montado em camadas, e cada camada é uma folha de sprite com **5 quadros por linha e 4 linhas** (56x96 pixels cada quadro):
+
+| linha | animação | onde aparece |
+| --- | --- | --- |
+| 0 | parado | menu, perfil e batalha |
+| 1 | andando | mundo 3d e tela inicial |
+| 2 | correndo | ataque na batalha (quando você acerta) |
+| 3 | pulando | vitória na batalha (o primeiro quadro é o de levar dano) |
+
+As camadas são `base.png` (contorno, calça, botas e olhos), `pele-N.png`, `roupa-N.png`, `cabelo-N.png` e, só para a menina, `cabelo-tras-N.png`. Todas têm o mesmo tamanho e se encaixam uma sobre a outra. O tamanho dos quadros e os caminhos ficam em `static/js/assets.js` (`SPR`), e a animação em `static/css/style.css` (`.sp`).
+
+## Banco de dados e login (próximo passo)
+
+Hoje o progresso fica no `localStorage`, dentro de `static/js/servicos.js` (métodos `get`, `set` e `reset`). Para usar Supabase ou PostgreSQL, troque só esse arquivo mantendo os mesmos métodos, e o resto do projeto continua igual.
+
+## Observações
+
+- O three.js, o Pixelify Sans e o Press Start 2P vêm de CDN (cdnjs e Google Fonts). É preciso internet para carregar.
+- Os links dos cursos levam para as páginas oficiais de cada plataforma. Confira certificado e carga horária no site de cada curso.
+- Todas as imagens foram feitas em pixel art para este projeto.
+
+## Licença
+
+MIT. Veja o arquivo `LICENSE`.
