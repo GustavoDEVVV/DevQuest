@@ -1,0 +1,222 @@
+/* ================================================================ */
+/* -------------------- batalha contra o chefe -------------------- */
+/* ================================================================ */
+
+.bsc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bb,
+.bp,
+.bc {
+  position: absolute;
+}
+
+.bc {
+  left: 4%;
+  bottom: 4%;
+  width: clamp(56px,15vw,90px);
+}
+
+.bb svg,
+.bp svg,
+.bc svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ------ caixas de vida ------ */
+
+.hpb.t {
+  top: calc(18px + env(safe-area-inset-top,0px));
+  left: 18px;
+}
+
+.hpb.m {
+  right: 18px;
+  bottom: 18px;
+}
+
+.hpr {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.hp {
+  flex: 1;
+  height: 12px;
+}
+
+.hp i {
+  transition: width .6s steps(8);
+}
+
+.bo {
+  display: block;
+  width: calc(100% - 8px);
+  text-align: left;
+}
+
+.hit {
+  animation: hit .45s steps(5);
+}
+
+.faint {
+  animation: fnt 1s forwards;
+}
+
+.bp.atk {
+  animation: atk .5s steps(5);
+}
+
+/* ------ cenario ------ */
+
+.bt {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  background: #211B38;
+  --u: clamp(2px,min(.9vw,.8vh),3.4px);
+  --bu: clamp(2px,min(.9vw,.8vh),3.4px);
+}
+
+.bscn {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: url(../../assents/cenarios/caverna.png) center bottom/cover no-repeat;
+  image-rendering: pixelated;
+}
+
+.bb {
+  right: 9%;
+  top: 27%;
+  width: auto;
+}
+
+
+
+.bp {
+  left: 24%;
+  bottom: 7%;
+  width: auto;
+}
+
+.ops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 2px 10px;
+}
+
+.hpb {
+  position: absolute;
+  background: #F5F0E8;
+  color: #211B38;
+  padding: 8px 12px;
+  min-width: 176px;
+  box-shadow: var(--nb),inset 0 4px #fff,inset 0 -4px #0002;
+  font-weight: 700;
+}
+
+/* ------ caixa de dialogo e perguntas ------ */
+
+.bdl {
+  background: var(--paper);
+  color: #211B38;
+  border-top: 0;
+  padding: 22px 24px calc(18px + env(safe-area-inset-bottom,0px));
+  max-height: 54vh;
+  overflow: auto;
+  box-shadow: inset 0 0 0 4px var(--line),inset 0 0 0 8px var(--violet);
+}
+
+.bdl h2 {
+  color: var(--violet);
+}
+
+.bdl p {
+  margin: 6px 0;
+  font-size: 1.05rem;
+}
+
+/* ------ resultado e erros ------ */
+
+.rv {
+  border-left: 6px solid var(--red);
+  padding: 6px 10px;
+  margin: 8px 0;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--line);
+}
+
+@keyframes hit {
+  25% { transform: translateX(-10px); filter: brightness(2.5); } 50% { transform: translateX(10px); } 75% { transform: translateX(-6px); }
+}
+
+@keyframes fnt {
+  to { transform: translateY(40px); opacity: 0; }
+}
+
+@keyframes atk {
+  50% { transform: translateX(70px); }
+}
+
+@keyframes bidle {
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes bat {
+  50% { transform: translate(-110px,60px); }
+}
+
+/* ------ chefe: folha de sprite (4 colunas x 3 linhas: parado, ataque e dano) ------ */
+.bb {
+  right: 5%;
+  top: auto;
+  bottom: 15%;
+  width: auto;
+}
+
+.boss {
+  width: calc(96 * var(--bu));
+  height: calc(96 * var(--bu));
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-size: calc(96 * 4 * var(--bu)) calc(96 * 3 * var(--bu));
+  background-position: 0 0;
+  animation: bsp 1s steps(4) infinite;
+}
+
+.boss.atk {
+  background-position-y: calc(-96 * var(--bu));
+  animation: bsa .5s steps(3) forwards;
+}
+
+.boss.hurt {
+  background-position-y: calc(-192 * var(--bu));
+  animation: bsh .24s steps(2) infinite;
+}
+
+.bb.batk {
+  animation: bat .5s steps(5);
+}
+
+@keyframes bsp {
+  to { background-position-x: calc(-96 * 4 * var(--bu)); }
+}
+
+@keyframes bsa {
+  to { background-position-x: calc(-96 * 3 * var(--bu)); }
+}
+
+@keyframes bsh {
+  to { background-position-x: calc(-96 * 2 * var(--bu)); }
+}

@@ -1,8 +1,11 @@
-/* ===== responsividade e preferencias do usuario ===== */
+/* ================================================================ */
+/* ----------- responsividade e preferencias do usuario ----------- */
+/* ================================================================ */
 
-@media (min-width: 600px) {
-  .sb {
-    margin: 10px auto 14px;
+/* ------ home ------ */
+@media (max-width: 720px) {
+  .criador {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -16,40 +19,18 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pulse,
-  .bob {
-    animation: none!important;
+/* ------ mapa ------ */
+@media (max-width: 560px) {
+  .hc img {
+    display: none;
+  }
+
+  .hc {
+    max-width: calc(100vw - 250px);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gp.cur {
-    animation: none!important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none!important;
-    transition: none!important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sp i,
-  .bp.atk {
-    animation: none!important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bb img,
-  .bb.batk img {
-    animation: none!important;
-  }
-}
-
+/* ------ regiao e personagem ------ */
 @media (max-width: 560px) {
   .hd,
   .sheet {
@@ -61,12 +42,10 @@
   }
 }
 
-@media (max-width: 560px) {
-  .hc img {
-    display: none;
-  }
-
-  .hc {
-    max-width: calc(100vw - 250px);
+/* ------ animacoes (menos movimento) ------ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }

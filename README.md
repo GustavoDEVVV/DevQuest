@@ -6,11 +6,11 @@ Feito com **HTML, CSS e JavaScript puro** (sem build), pronto para hospedar no V
 
 ## Funcionalidades
 
-- Landing page com criador de personagem (menino ou menina, 3 tons de pele, 4 cabelos e 4 cores de casaco)
-- Personagem animado em pixel art: parado, andando, correndo e pulando
-- Mundo em 3D (three.js): arraste para girar, use a roda ou a pinça para dar zoom
-- 8 regiões desbloqueadas em ordem, cada uma com 3 missões e um chefe diferente por atividade (24 chefes)
+- Home (landing page) com criador de personagem: nome de um lado e estilo do outro (menino ou menina, 3 tons de pele, 4 cabelos e 4 cores de casaco)
+- Mundo em 3D (three.js): arraste para girar, use a roda ou a pinça para dar zoom e **clique no planeta para o personagem andar até lá**
+- 8 regiões desbloqueadas em ordem, cada uma com 3 missões e um chefe diferente por atividade (24 chefes animados)
 - Batalha em pixel art: acertar tira vida do chefe, errar tira a sua, e no final aparecem os erros com explicação
+- Personagem animado: parado, andando, correndo e pulando
 - XP, níveis, classes, streak, missões diárias, baú, conquistas e equipamentos
 - Biblioteca de cursos com cadastro de novos recursos
 - Menu hambúrguer com perfil, nível, streak, tempo de jornada e configurações
@@ -20,21 +20,30 @@ Feito com **HTML, CSS e JavaScript puro** (sem build), pronto para hospedar no V
 
 ```
 devquest/
-├── index.html
+├── index.html           home (landing page) em HTML puro + áreas onde o JS desenha o resto
 ├── vercel.json
 ├── package.json
 ├── assents/
-│   ├── cenarios/       cenário da batalha
-│   ├── chefes/         24 chefes (3 por região)
-│   ├── icones/         ícones em pixel art
-│   ├── icons/          favicon
-│   ├── itens/          equipamentos
-│   ├── medalhas/       conquistas
-│   └── personagens/    folhas de sprite do personagem (base, pele, roupa e cabelo)
+│   ├── cenarios/        cenário da batalha
+│   ├── chefes/          24 chefes: miniatura e folha de animação de cada um
+│   ├── home/            cena, ícones e regiões da home
+│   ├── icones/          ícones em pixel art
+│   ├── icons/           favicon
+│   ├── itens/           equipamentos
+│   ├── medalhas/        conquistas
+│   └── personagens/     folhas de sprite do personagem (base, pele, roupa e cabelo)
 └── static/
-    ├── css/
-    │   ├── style.css
-    │   └── responsividade.css
+    ├── css/             cada arquivo cuida de uma parte do site
+    │   ├── base.css            cores, tipografia, botões, cartões e formulários
+    │   ├── home.css            ------ home ------
+    │   ├── mapa.css            ------ parte do mapa (mundo 3d, botões e pinos) ------
+    │   ├── menu-mapa.css       ------ configurações do mapa (menu hambúrguer) ------
+    │   ├── regiao.css          ------ página da região e janela da missão ------
+    │   ├── personagem.css      ------ personagem: sprite, ficha e equipamentos ------
+    │   ├── conquistas.css      ------ aba de conquistas ------
+    │   ├── biblioteca.css      ------ biblioteca de cursos ------
+    │   ├── batalha.css         ------ batalha contra o chefe ------
+    │   └── responsividade.css  celular e menos movimento
     └── js/
         ├── utilitarios.js   atalhos ($, esc, day)
         ├── servicos.js      salvar e carregar o progresso
@@ -42,13 +51,17 @@ devquest/
         ├── dados.js         cursos, regiões, missões, conquistas e perguntas
         ├── progresso.js     xp, nível, streak e conquistas
         ├── personagem.js    personagem, criador e mascote
-        ├── mundo3d.js       globo 3d e pinos das missões
+        ├── mundo3d.js       globo 3d, pinos das missões e clique para andar
         ├── batalha.js       batalha contra o chefe
-        ├── telas.js         landing, mundo, região, missão, biblioteca e perfil
+        ├── telas.js         mapa, região, missão, biblioteca e perfil
         └── script.js        eventos e início do site
 ```
 
 A ordem dos scripts no `index.html` importa, porque os arquivos compartilham as mesmas variáveis.
+
+## Fontes
+
+Os títulos, números e descrições usam **Poppins**, para ficar fácil de ler. A fonte pixelada (**Press Start 2P**) fica só nos destaques: o logo e o título da home.
 
 ## Rodando no seu computador
 
@@ -100,6 +113,10 @@ O personagem é montado em camadas, e cada camada é uma folha de sprite com **5
 | 3 | pulando | vitória na batalha (o primeiro quadro é o de levar dano) |
 
 As camadas são `base.png` (contorno, calça, botas e olhos), `pele-N.png`, `roupa-N.png`, `cabelo-N.png` e, só para a menina, `cabelo-tras-N.png`. Todas têm o mesmo tamanho e se encaixam uma sobre a outra. O tamanho dos quadros e os caminhos ficam em `static/js/assets.js` (`SPR`), e a animação em `static/css/style.css` (`.sp`).
+
+## Chefes e animações
+
+Cada chefe tem uma folha de sprite com **4 colunas e 3 linhas** (96x96 pixels cada quadro): linha 0 parado (4 quadros), linha 1 ataque (4 quadros) e linha 2 dano (2 quadros). Os arquivos ficam em `assents/chefes/` como `regiao-tier-folha.png` (por exemplo `css-3-folha.png`) e a miniatura é `css-3.png`. A animação está em `static/css/batalha.css` (`.boss`).
 
 ## Banco de dados e login (próximo passo)
 

@@ -41,7 +41,7 @@ function modal(id) {
   e.id = 'mo';
   e.innerHTML = h;
   document.body.append(e);
-  e.querySelector('button').focus();
+  e.querySelector('button').focus({ preventScroll: true });
 }
 // biblioteca de cursos
 function lib() {
@@ -58,54 +58,24 @@ function me() {
 <section class='pn' id='cfg'><h2>Configura\u00e7\u00f5es</h2><label for='rn'>Nome do aventureiro</label><input id='rn' value='${esc(S.name)}'><button class='btn p' data-act='rename'>Salvar nome</button><h3>Apar\u00eancia</h3>${creator()}<h3>Zona de perigo</h3><button class='btn' data-act='reset'>${RS ? 'Confirmar: apagar progresso' : 'Reiniciar aventura'}</button></section></div>`;
 }
 let RS = 0;
-const scene = () => {
-  const P = '#7957D5', L = '#9B7FE8', D = '#211B38', at = (a, x, y, s, pal) => `<g transform='translate(${x} ${y})'>${px(a, pal, s)}</g>`, sp = (i, x, y, s, c) => at(SP[i], x, y, s, { ...PL, c });
-  let g = at(CLD, 90, 30, 10, { k: D, w: '#fff' }) + at(CLD, 930, 10, 12, { k: D, w: '#fff' });
-  g += `<rect x='760' y='60' width='104' height='70' fill='#fff' stroke='${D}' stroke-width='6'/><rect x='772' y='130' width='12' height='12' fill='#fff' stroke='${D}' stroke-width='4'/>` + at(HRT, 790, 78, 8, { k: D, p: '#FF7AA2' }) + at(HRT, 160, 70, 6, { k: D, p: '#FF7AA2' }) + at(SPK, 1010, 90, 8, { y: P }) + at(SPK, 110, 150, 6, { y: L }) + at(SPK, 380, 40, 5, { y: L });
-  for (const [a, b] of [[0, 330], [870, 1200]]) {
-    for (let x = a; x < b; x += 30) {
-      const h = 262 + ((x / 30 * 7) % 3) * 14;
-      g += `<rect x='${x}' y='${h}' width='30' height='${300 - h}' fill='${P}'/><rect x='${x}' y='${h}' width='30' height='8' fill='${L}'/><rect x='${x}' y='300' width='30' height='60' fill='${D}'/>`;
-    }
-  }
-  g += `<rect x='330' y='292' width='540' height='68' fill='#E9E1FA'/><rect x='450' y='280' width='300' height='12' fill='#E9E1FA'/><rect x='520' y='284' width='160' height='8' fill='#211B3822'/>` + sp(1, 12, 185, 9, P) + sp(1, 130, 205, 7, L) + sp(5, 225, 215, 5, P) + sp(5, 890, 215, 6, P) + sp(4, 990, 195, 10, P) + `<rect x='1048' y='150' width='6' height='50' fill='${D}'/><rect x='1054' y='150' width='34' height='22' fill='#FFD166' stroke='${D}' stroke-width='3'/>`;
-  return `<svg viewBox='0 0 1200 360' shape-rendering='crispEdges' aria-hidden='true'>${g}</svg>`;
-};
-const jag = () => {
-  let r = '';
-  for (let x = 0; x < 1200; x += 24) {
-    const h = 14 + ((x / 24 * 7) % 5) * 6;
-    r += `<rect x='${x}' y='${40 - h}' width='24' height='${h}'/>`;
-  }
-  return `<svg class='jag' viewBox='0 0 1200 40' preserveAspectRatio='none' shape-rendering='crispEdges' fill='#7957D5' aria-hidden='true'>${r}</svg>`;
-};
-// landing page com criador de personagem
-function landing() {
-  const sw = COLS.map(c => `<button class='sw' style='background:${c}' aria-label='Moletom ${c}' data-act='pick' data-c='${c}' aria-pressed='${c == PC}'></button>`).join(' ');
-  const ic = (a, s, c) => `<svg width='72' height='72' viewBox='0 0 72 72' shape-rendering='crispEdges' aria-hidden='true'>${px(a, { ...PL, c }, s)}</svg>`;
-  const F = [[SP[7], 6, '#9B7FE8', 'Explore o mapa', 'Atravesse 8 regiões, do HTML ao Java, desbloqueando novos caminhos.', 'scroll', 'regions', 'Ver regiões'], [STAR, 8, '', 'Ganhe XP', 'Conclua missões, mantenha seu streak e conquiste medalhas.', 'scroll', 'about', 'Ver recompensas'], [BOOK, 7, '#7957D5', 'Aprenda de verdade', 'Cursos e materiais recomendados em cada etapa da jornada.', 'focusnm', '', 'Criar aventureiro']];
-  return `<div class='view'><div class='lp-nav'><span class='logo'>${mascot(PC, 36)} DevQuest</span><span class='lk'><button data-act='scroll' data-t='features'>Recursos</button><button data-act='scroll' data-t='regions'>Regiões</button><button data-act='scroll' data-t='about'>Sobre</button></span><button class='btn p' data-act='focusnm'>Começar</button></div>
-<h1 class='hl'>Pequenos pixels.<br>Grandes aventuras.</h1><p class='sub'>DevQuest é o RPG que ensina programação: explore o mapa, vença chefes e vire Mestre do Código.</p>
-<div class='scene'>${scene()}<div id='pv' class='pv'>${chr(PC, 'clamp(100px,17vw,210px)', 'wk')}</div><div class='mw'><div id='mas' class='bob'>${mascot(PC)}</div></div></div>
-<div class='sb'><svg width='30' height='30' viewBox='0 0 40 40' shape-rendering='crispEdges' aria-hidden='true'>${px(SPK, { y: '#7957D5' }, 8)}</svg><input id='nm' placeholder='Qual é o nome do seu aventureiro?' maxlength='20' aria-label='Nome do aventureiro'><button class='btn p' data-act='start' aria-label='Iniciar aventura'><svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='square' aria-hidden='true'><path d='M4 12h15M13 6l6 6-6 6'/></svg></button></div><div class='swr'>${creator()}</div>
-${jag()}<section class='sec' id='features'><h2>FEITO PARA APRENDER DE VERDADE</h2><div class='fc'>${F.map(f => `<div class='card'>${ic(f[0], f[1], f[2])}<div><h3>${f[3]}</h3><p>${f[4]}</p><button class='lnk' data-act='${f[5]}' data-t='${f[6]}'>${f[7]} &gt;</button></div></div>`).join('')}</div></section>
-<section class='rg' id='regions'><h2>AS 8 REGIÕES</h2><div class='rgg'>${RG.map(r => `<div class='card'><svg viewBox='-32 -36 64 62' width='80' height='78' shape-rendering='crispEdges' aria-hidden='true'>${ico(r.i, r.col)}</svg><b>${r.n}</b></div>`).join('')}</div></section>
-<section class='ab' id='about'><h2>COMO FUNCIONA</h2><p>Cada missão rende de 30 a 150 XP, e cada região concluída vale 300 XP. Estude em dias seguidos para manter o streak, abra o baú diário e colecione medalhas.</p><p>Cada etapa recomenda materiais de plataformas como Curso em Vídeo, freeCodeCamp e MDN Web Docs.</p><button class='btn' data-act='focusnm'>Criar meu aventureiro</button></section></div>`;
+// preenche as partes da home que dependem do personagem escolhido
+function atualizarHome() {
+  $('#mas').innerHTML = mascot(PC);
+  $('#pv').innerHTML = chr(PC, 'clamp(100px,17vw,210px)', 'wk');
 }
-// desenha o cabecalho e a tela atual
+// desenha o cabecalho e a tela atual (a home fica no index.html)
 function render() {
   document.body.classList.toggle('lp', !S);
+  $('#home').hidden = !!S;
+  $('#app').hidden = !S;
   if (!S) {
     document.body.classList.remove('mp');
-  }
-  const h = $('#hd');
-  if (!S) {
-    h.innerHTML = '<span class="brand">DevQuest</span>';
-    $('#app').innerHTML = landing();
+    $('#hd').innerHTML = '';
+    atualizarHome();
     return;
   }
   const t = [['home', 'Aventura', 'map'], ['lib', 'Biblioteca', 'book'], ['me', 'Personagem', 'user']];
-  h.innerHTML = `<span class="brand">${av(S.color, 30)} DevQuest</span><span class="chip">${I('bolt', 12)} Nv ${lvl()} · ${S.xp} XP</span><nav>${t.map(x => `<button class="tab" data-act="go" data-v="${x[0]}" ${V == x[0] || (V == 'region' && x[0] == 'home') ? 'aria-current="true"' : ''}>${I(x[2])} ${x[1]}</button>`).join('')}</nav>`;
+  $('#hd').innerHTML = `<span class="brand">${av(S.color, 30)} DevQuest</span><span class="chip">${I('bolt', 12)} Nv ${lvl()} · ${S.xp} XP</span><nav>${t.map(x => `<button class="tab" data-act="go" data-v="${x[0]}" ${V == x[0] || (V == 'region' && x[0] == 'home') ? 'aria-current="true"' : ''}>${I(x[2])} ${x[1]}</button>`).join('')}</nav>`;
   if (V == 'lib') {
     daily();
     S.d.lib = 1;

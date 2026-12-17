@@ -1,0 +1,63 @@
+/* ================================================================ */
+/* ----------- configuracoes do mapa (menu hamburguer) ------------ */
+/* ================================================================ */
+
+.dr.on {
+  transform: none;
+}
+
+.scr {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 45;
+}
+
+.dr {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(340px,88vw);
+  background: var(--ink);
+  z-index: 50;
+  padding: 16px 14px 28px;
+  overflow: auto;
+  transform: translateX(-105%);
+  transition: transform .25s;
+  border-right: 4px solid var(--violet);
+}
+
+.dr .pn {
+  margin: 4px 4px 20px;
+}
+
+.pr {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.pr h2 {
+  margin: 0 0 6px;
+  color: var(--gold);
+}
+
+.st {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 2px dashed #ffffff22;
+  color: var(--cream);
+}
+
+.dbt {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.pr h2 {
+  font-size: 1rem;
+}

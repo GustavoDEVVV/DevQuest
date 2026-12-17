@@ -1,0 +1,264 @@
+/* ================================================================ */
+/* --------------------- home (landing page) ---------------------- */
+/* ================================================================ */
+
+/* ------ fundo e barra do topo ------ */
+
+body.lp header {
+  display: none;
+}
+
+body.lp main {
+  max-width: none;
+  padding: 0;
+}
+
+body.lp::before {
+  background: #F5F0E8;
+}
+
+.lp-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 16px clamp(16px,5vw,64px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.lp-nav .logo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.lp-nav .lk {
+  display: flex;
+  gap: clamp(16px,4vw,48px);
+}
+
+.lp-nav .lk button:hover {
+  color: #7957D5;
+}
+
+.lp-nav>.btn {
+  justify-self: end;
+}
+
+.sub {
+  text-align: center;
+  max-width: 470px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  padding: 0 12px;
+}
+
+.scene {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.scene>svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mw {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  width: clamp(110px,19vw,230px);
+}
+
+.mw svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ------ recursos ------ */
+
+.jag {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-bottom: -1px;
+}
+
+.sec {
+  background: #7957D5;
+  color: #fff;
+  padding: 20px clamp(16px,5vw,64px) 64px;
+  text-align: center;
+}
+
+/* ------ as 8 regioes ------ */
+
+.rg,
+.ab {
+  padding: 56px clamp(16px,5vw,64px);
+  text-align: center;
+}
+
+.sec h2,
+.rg h2,
+.ab h2 {
+  margin: 0 0 28px;
+}
+
+.fc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.fc svg {
+  flex: none;
+}
+
+.lnk {
+  background: none;
+  border: 0;
+  color: #7957D5;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.lnk:hover {
+  text-decoration: underline;
+}
+
+.rgg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.rgg .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 4px;
+  background: #fff;
+}
+
+/* ------ como funciona ------ */
+
+.ab p {
+  max-width: 640px;
+  margin: 10px auto;
+}
+
+.pv {
+  position: absolute;
+  left: 13%;
+  bottom: 20%;
+  z-index: 1;
+}
+
+body.lp {
+  background: linear-gradient(#1d163010 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#1d163010 1px,transparent 1px) 0 0/28px 28px,var(--cream);
+  color: var(--ink);
+}
+
+.lp-nav .lk button {
+  background: none;
+  border: 0;
+  font: 700 1rem 'Poppins',sans-serif;
+  color: #211B38;
+  cursor: pointer;
+}
+
+/* ------ titulo e cena ------ */
+
+.hl {
+  font-family: 'Press Start 2P',monospace;
+  font-size: clamp(1.1rem,5.2vw,3.2rem);
+  line-height: 1.35;
+  text-align: center;
+  margin: 20px 12px 14px;
+  color: var(--ink);
+  text-shadow: 4px 4px 0 #7957D533;
+}
+
+.sec h2 {
+  color: #fff;
+}
+
+.rg h2 {
+  color: var(--violet);
+}
+
+.ab {
+  background: var(--ink);
+  color: #F5F0E8;
+}
+
+.ab h2 {
+  color: var(--gold);
+}
+
+.fc .card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 4px;
+  background: var(--paper);
+}
+
+/* ------ criador de personagem (nome e estilo lado a lado) ------ */
+.criador {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 8px auto 48px;
+  padding: 0 20px;
+  align-items: stretch;
+}
+
+.caixa-nome,
+.caixa-estilo {
+  margin: 4px;
+}
+
+.caixa-nome input {
+  margin: 8px 3px 16px;
+}
+
+.caixa-nome .btn {
+  width: calc(100% - 8px);
+  justify-content: center;
+}
+
+.scene > img.cena {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.sec h2,
+.rg h2,
+.ab h2 {
+  font-size: 1.15rem;
+  letter-spacing: .08em;
+  margin-bottom: 28px;
+}
+
+#home[hidden] {
+  display: none;
+}

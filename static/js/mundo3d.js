@@ -30,6 +30,7 @@ function gBuild() {
     const v = f(u);
     return v < thr ? R - .15 : R + Math.floor((v - thr) * 4) * .2;
   };
+  GL.rad = rad;
   const geo = new T.IcosahedronGeometry(R, 30), P = geo.attributes.position, col = new Float32Array(P.count * 3), PAL = { d: C('#2a86d8'), s: C('#4aa3ea'), b: C('#f0e2a8'), g: ['#8cc63f', '#a2d457', '#78b73a'].map(C), k: C('#9aa0b5') };
   for (let i = 0; i < P.count; i += 3) {
     let cx = 0, cy = 0, cz = 0;
@@ -126,9 +127,17 @@ function gFocus() {
   if (!GL.pl && !GL.sc) {
     return;
   }
-  const c = cur(), d = c ? PD(RG.findIndex(r => r.id == c.r), c.id.slice(-1) - 1) : RD[7];
+  const d = posicaoJogador();
   GL.tq = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...d), new THREE.Vector3(0, 0, 1));
   GL.vx = GL.vy = 0;
+}
+// onde o personagem esta no planeta (ultima posicao salva ou a missao atual)
+function posicaoJogador() {
+  if (!GL.pd) {
+    const c = cur(), ci = c ? RG.findIndex(r => r.id == c.r) : 7;
+    GL.pd = S.pos || (c ? PD(ci, c.id.slice(-1) - 1) : RD[7]);
+  }
+  return GL.pd;
 }
 // pinos e nomes das regioes que ficam por cima do planeta
 function pinsHtml() {
@@ -142,8 +151,7 @@ function pinsHtml() {
       h += `<button class='gp ${d ? 'done' : !u ? 'lk' : isc ? 'cur' : ''} ${b ? 'boss' : ''}' data-act='mission' data-id='${m.id}' data-d='${f(PD(i, k))}' data-h='11.4' title='${esc(m.title)}' aria-label='${esc(m.title)}'>${ic}</button>`;
     });
   });
-  const ci = c ? RG.findIndex(r => r.id == c.r) : 7, cd = c ? PD(ci, c.id.slice(-1) - 1) : RD[7];
-  return h + `<div class='gpl' data-d='${f(cd)}' data-h='11.4'>${chr(S.color, 104, 'wk')}</div>`;
+  return h + `<div class='gpl' data-d='${f(posicaoJogador())}' data-h='10.2'><div class='gpl-fl'>${chr(S.color, 104)}</div></div>`;
 }
 // liga o three.js, o arrastar para girar, o zoom e o loop de desenho
 function gInit() {
@@ -174,7 +182,7 @@ function gInit() {
     GL.tq = null;
   }
   GL.fg.forEach((m, i) => m.visible = !unl(i));
-  const r = GL.r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: false }), cm = new T.PerspectiveCamera(38, 1, .1, 200), v = new T.Vector3(), els = [...box.querySelectorAll('[data-d]')].map(el => ({ el, d: el.dataset.d.split(',').map(Number), h: +el.dataset.h }));
+  const r = GL.r = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: false }), cm = new T.PerspectiveCamera(38, 1, .1, 200), v = new T.Vector3(), els = [...box.querySelectorAll('[data-d]')].map(el => ({ el, d: el.dataset.d.split(',').map(Number), h: +el.dataset.h, dyn: el.classList.contains('gpl') }));
   const rs = () => {
     const W = box.clientWidth, H = box.clientHeight, k = Math.max(3, Math.round(Math.min(W, H) / 190));
     r.setSize(Math.ceil(W / k), Math.ceil(H / k), false);
@@ -184,6 +192,13 @@ function gInit() {
   };
   rs();
   onresize = rs;
+  // refaz o tamanho sempre que a area do mapa mudar (corrige o mapa em branco ao voltar para a home)
+  if (GL.ro) {
+    GL.ro.disconnect();
+  }
+  GL.ro = new ResizeObserver(rs);
+  GL.ro.observe(box);
+  requestAnimationFrame(rs);
   const rot = (dx, dy) => GL.pl.quaternion.premultiply(new T.Quaternion().setFromEuler(new T.Euler(dy, dx, 0))), gp = new Map(), zm = k => GL.z = Math.min(1.3, Math.max(.55, GL.z * k));
   let pdist = 0;
   box.onpointerdown = e => {
@@ -224,6 +239,25 @@ function gInit() {
     e.preventDefault();
     zm(e.deltaY > 0 ? 1.08 : .92);
   };
+  // clique no planeta: o personagem anda ate o ponto clicado
+  box.onclick = e => {
+    if (e.target.closest('.gp,.gl,.gpl')) {
+      return;
+    }
+    const rc = box.getBoundingClientRect(), th = Math.tan(19 * Math.PI / 180);
+    const dir = new T.Vector3(((e.clientX - rc.left) / rc.width * 2 - 1) * th * cm.aspect, (1 - (e.clientY - rc.top) / rc.height * 2) * th, -1).normalize();
+    const o = new T.Vector3(0, 0, cm.position.z), b = o.dot(dir), disc = b * b - (o.lengthSq() - 100);
+    if (disc < 0) {
+      return;
+    }
+    const hit = o.addScaledVector(dir, -b - Math.sqrt(disc)).applyQuaternion(GL.pl.quaternion.clone().invert()).normalize();
+    const u = [hit.x, hit.y, hit.z];
+    if (GL.rad(u) < 9.9) {
+      toast('Não dá para andar na água');
+      return;
+    }
+    GL.alvo = u;
+  };
   const loop = () => {
     GL.raf = requestAnimationFrame(loop);
     if (!$('#gl')) {
@@ -241,18 +275,43 @@ function gInit() {
       GL.vx *= .94;
       GL.vy *= .94;
     }
+    // anda ate o ponto clicado, em linha reta sobre a superficie
+    const agora = performance.now(), dt = Math.min(.05, (agora - (GL.t0 || agora)) / 1000);
+    GL.t0 = agora;
+    if (GL.alvo) {
+      const pv = new T.Vector3(...GL.pd), av = new T.Vector3(...GL.alvo), ang = pv.angleTo(av), passo = .7 * dt;
+      if (ang <= passo) {
+        GL.pd = GL.alvo;
+        GL.alvo = null;
+        S.pos = GL.pd.map(x => +x.toFixed(4));
+        Svc.set(S);
+      }
+      else {
+        pv.applyQuaternion(new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(pv, av), passo / ang));
+        GL.pd = [pv.x, pv.y, pv.z];
+      }
+    }
     cm.position.z = GL.base * GL.z;
     cm.updateMatrixWorld();
     GL.pl.updateMatrixWorld();
     r.render(GL.sc, cm);
     const W = box.clientWidth, H = box.clientHeight;
     els.forEach(e => {
-      v.set(...e.d).multiplyScalar(e.h).applyMatrix4(GL.pl.matrixWorld);
+      v.set(...(e.dyn ? GL.pd : e.d)).multiplyScalar(e.dyn ? GL.rad(GL.pd) + .1 : e.h).applyMatrix4(GL.pl.matrixWorld);
       const vis = v.z > 100 / cm.position.z + .3;
       e.el.style.display = vis ? '' : 'none';
       if (vis) {
         v.project(cm);
-        e.el.style.transform = `translate(${(v.x + 1) / 2 * W}px,${(1 - v.y) / 2 * H}px) translate(-50%,-50%)`;
+        const sx = (v.x + 1) / 2 * W;
+        e.el.style.transform = `translate(${sx}px,${(1 - v.y) / 2 * H}px) translate(-50%,-50%)`;
+        if (e.dyn) {
+          if (GL.alvo && Math.abs(sx - (e.px ?? sx)) > .2) {
+            e.fx = sx > e.px ? 1 : -1;
+          }
+          e.px = sx;
+          e.el.querySelector('.sp').classList.toggle('wk', !!GL.alvo);
+          e.el.firstElementChild.style.transform = `scaleX(${e.fx || 1})`;
+        }
       }
     });
   };

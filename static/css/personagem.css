@@ -1,0 +1,154 @@
+/* ================================================================ */
+/* ---------- personagem (ficha, equipamentos e sprite) ----------- */
+/* ================================================================ */
+
+/* ------ sprite do personagem ------ */
+
+.sp {
+  position: relative;
+  width: calc(56 * var(--u));
+  height: calc(96 * var(--u));
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.sp i {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-size: calc(56 * 5 * var(--u)) calc(96 * 4 * var(--u));
+  background-position: 0 calc(var(--r, 0) * 96 * var(--u) * -1);
+  animation: spf var(--d, 1.4s) steps(5) infinite;
+}
+
+.sp.wk {
+  --r: 1;
+  --d: .75s;
+}
+
+.sp.rn {
+  --r: 2;
+  --d: .5s;
+}
+
+.sp.jp {
+  --r: 3;
+  --d: .9s;
+}
+
+.sp.hurt {
+  --r: 3;
+}
+
+.sp.hurt i,
+.sp.st i {
+  animation: none;
+}
+
+.bs {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+}
+
+.bs .sp {
+  position: absolute;
+  left: 0;
+}
+
+.crt p {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.crt b {
+  min-width: 88px;
+}
+
+/* ------ ficha e estatisticas ------ */
+
+.stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.stt {
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--line);
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 104px;
+}
+
+.stt b {
+  font-size: 1.2rem;
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(112px,1fr));
+  gap: 14px;
+}
+
+/* ------ equipamentos ------ */
+
+.slot {
+  background: var(--night);
+  color: var(--cream);
+  box-shadow: 0 0 0 3px var(--line),inset 0 4px #4b3d99;
+  padding: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.slot img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.slot.off img {
+  filter: brightness(0) opacity(.35);
+}
+
+.slot.off {
+  opacity: .8;
+}
+
+.itm {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+/* ------ historico ------ */
+
+.hi {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.hi span {
+  flex: 1;
+}
+
+@keyframes spf {
+  to { background-position-x: calc(56 * 5 * var(--u) * -1); }
+}

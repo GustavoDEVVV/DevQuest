@@ -38,8 +38,7 @@ document.addEventListener('click', e => {
       PCF[k] = n;
     }
     document.querySelectorAll(`[data-act=pk][data-k=${k}]`).forEach(b => b.setAttribute('aria-pressed', b == t));
-    $('#pv').innerHTML = chr(PC, 'clamp(100px,17vw,210px)', 'wk');
-    $('#mas').innerHTML = mascot(PC);
+    atualizarHome();
     return;
   }
   if (a.startsWith('bt-')) {
@@ -65,13 +64,6 @@ document.addEventListener('click', e => {
     $('#nm').focus();
     return;
   }
-  if (a == 'pick') {
-    PC = t.dataset.c;
-    $('#mas').innerHTML = mascot(PC);
-    $('#pv').innerHTML = chr(PC, 'clamp(100px,17vw,210px)', 'wk');
-    document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b == t));
-    return;
-  }
   if (a == 'start') {
     const n = $('#nm').value.trim();
     if (!n) {
@@ -80,6 +72,8 @@ document.addEventListener('click', e => {
     }
     S = { name: n, color: PC, g: PCF.g, sk: PCF.s, hr: PCF.h, xp: 0, done: {}, start: day(), streak: 0, last: '', d: { day: day(), n: 0, xp: 0, lib: 0, claimed: 0 }, ach: {}, courses: [] };
     Svc.set(S);
+    GL.pd = null;
+    GL.alvo = null;
     toast('Sua aventura começa agora!');
     V = 'home';
   }

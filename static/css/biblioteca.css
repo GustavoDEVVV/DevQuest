@@ -1,0 +1,28 @@
+/* ================================================================ */
+/* --------------------- biblioteca de cursos --------------------- */
+/* ================================================================ */
+
+.gr {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 24px;
+}
+
+.cc {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 4px;
+}
+
+.ct {
+  width: 52px;
+  height: 52px;
+  background: var(--violet);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 3px var(--line);
+  flex: none;
+  font: 800 1.25rem 'Poppins',sans-serif;
+}

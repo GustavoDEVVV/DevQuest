@@ -13,33 +13,35 @@ const SPR = {
   cabeloTras: [ 'assents/personagens/cabelo-tras-0.png', 'assents/personagens/cabelo-tras-1.png', 'assents/personagens/cabelo-tras-2.png', 'assents/personagens/cabelo-tras-3.png' ]
 };
 
-// cada chefe: [imagem, largura, altura]
+// cada chefe: [miniatura, largura, altura]
 const BOSS = {
-  vila1: [ 'assents/chefes/vila-1.png', 33, 35 ],
-  vila2: [ 'assents/chefes/vila-2.png', 43, 44 ],
-  vila3: [ 'assents/chefes/vila-3.png', 51, 59 ],
-  html1: [ 'assents/chefes/html-1.png', 33, 39 ],
-  html2: [ 'assents/chefes/html-2.png', 43, 49 ],
-  html3: [ 'assents/chefes/html-3.png', 51, 61 ],
-  css1: [ 'assents/chefes/css-1.png', 37, 37 ],
-  css2: [ 'assents/chefes/css-2.png', 46, 46 ],
-  css3: [ 'assents/chefes/css-3.png', 56, 56 ],
-  js1: [ 'assents/chefes/js-1.png', 38, 32 ],
-  js2: [ 'assents/chefes/js-2.png', 47, 39 ],
-  js3: [ 'assents/chefes/js-3.png', 57, 54 ],
-  git1: [ 'assents/chefes/git-1.png', 37, 39 ],
-  git2: [ 'assents/chefes/git-2.png', 45, 49 ],
-  git3: [ 'assents/chefes/git-3.png', 55, 61 ],
-  py1: [ 'assents/chefes/py-1.png', 31, 35 ],
-  py2: [ 'assents/chefes/py-2.png', 39, 45 ],
-  py3: [ 'assents/chefes/py-3.png', 47, 60 ],
-  java1: [ 'assents/chefes/java-1.png', 37, 39 ],
-  java2: [ 'assents/chefes/java-2.png', 47, 49 ],
-  java3: [ 'assents/chefes/java-3.png', 57, 61 ],
-  castle1: [ 'assents/chefes/castle-1.png', 33, 38 ],
-  castle2: [ 'assents/chefes/castle-2.png', 43, 48 ],
-  castle3: [ 'assents/chefes/castle-3.png', 51, 60 ]
+  vila1: [ 'assents/chefes/vila-1.png', 50, 48 ],
+  vila2: [ 'assents/chefes/vila-2.png', 59, 60 ],
+  vila3: [ 'assents/chefes/vila-3.png', 68, 70 ],
+  html1: [ 'assents/chefes/html-1.png', 55, 68 ],
+  html2: [ 'assents/chefes/html-2.png', 64, 84 ],
+  html3: [ 'assents/chefes/html-3.png', 72, 96 ],
+  css1: [ 'assents/chefes/css-1.png', 76, 56 ],
+  css2: [ 'assents/chefes/css-2.png', 96, 66 ],
+  css3: [ 'assents/chefes/css-3.png', 96, 76 ],
+  js1: [ 'assents/chefes/js-1.png', 69, 48 ],
+  js2: [ 'assents/chefes/js-2.png', 81, 60 ],
+  js3: [ 'assents/chefes/js-3.png', 93, 69 ],
+  git1: [ 'assents/chefes/git-1.png', 61, 57 ],
+  git2: [ 'assents/chefes/git-2.png', 73, 67 ],
+  git3: [ 'assents/chefes/git-3.png', 82, 76 ],
+  py1: [ 'assents/chefes/py-1.png', 43, 52 ],
+  py2: [ 'assents/chefes/py-2.png', 51, 66 ],
+  py3: [ 'assents/chefes/py-3.png', 58, 76 ],
+  java1: [ 'assents/chefes/java-1.png', 56, 72 ],
+  java2: [ 'assents/chefes/java-2.png', 66, 87 ],
+  java3: [ 'assents/chefes/java-3.png', 75, 96 ],
+  castle1: [ 'assents/chefes/castle-1.png', 47, 67 ],
+  castle2: [ 'assents/chefes/castle-2.png', 55, 85 ],
+  castle3: [ 'assents/chefes/castle-3.png', 62, 96 ]
 };
+// folha de animacao do chefe: 4 colunas x 3 linhas de 96px (parado, ataque e dano)
+const folhaChefe = id => `assents/chefes/${id.replace(/(\d)$/, '-$1')}-folha.png`;
 const IC = {
   fire: 'assents/icones/fire.png',
   star: 'assents/icones/star.png',

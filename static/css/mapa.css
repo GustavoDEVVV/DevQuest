@@ -1,0 +1,267 @@
+/* ================================================================ */
+/* ------------------- parte do mapa (mundo 3d) ------------------- */
+/* ================================================================ */
+
+/* ------ tela do mapa ------ */
+
+body.mp {
+  overflow: hidden;
+}
+
+body.mp header,
+body.mp::before {
+  display: none;
+}
+
+body.mp main {
+  max-width: none;
+  padding: 0;
+}
+
+/* ------ mundo 3d ------ */
+
+.mv {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #43a6ec;
+  cursor: grab;
+}
+
+.mv:active {
+  cursor: grabbing;
+}
+
+#gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  display: block;
+}
+
+#pins {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gerr {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  text-align: center;
+  color: #211B38;
+}
+
+/* ------ pinos das missoes ------ */
+
+.gp,
+.gl,
+.gpl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.gp:hover {
+  filter: brightness(1.1);
+}
+
+.gpl {
+  pointer-events: none;
+  margin-top: -74px;
+}
+
+.mv.gm {
+  background: radial-gradient(#ffffffcc 1px,#0000 1.5px) 0 0/97px 97px,radial-gradient(#ffd166aa 1px,#0000 1.5px) 40px 55px/131px 131px,radial-gradient(circle at 50% 45%,#4b3a93,#2b2150 60%,#1d1630);
+}
+
+/* ------ botoes do mapa ------ */
+
+.hb {
+  width: 52px;
+  height: 52px;
+  border-radius: 0!important;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  font: 700 1.5rem 'Poppins',sans-serif;
+  font-size: 1.6rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--nb),inset 0 4px #fff,inset 0 -4px #0002,0 8px var(--line);
+  z-index: 5;
+}
+
+.hb:hover {
+  background: var(--gold);
+}
+
+.hb:active {
+  transform: translateY(4px);
+}
+
+.tl {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top,0px));
+  left: 16px;
+}
+
+.tr {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top,0px));
+  right: 16px;
+  display: flex;
+  gap: 14px;
+}
+
+.br {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom,0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ------ missao atual (topo) ------ */
+
+.hc {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top,0px));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 290px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  border-radius: 0!important;
+  padding: 6px 16px 6px 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--nb),inset 0 4px #fff,inset 0 -4px #0002,0 8px var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 5;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  font-family: 'Poppins',sans-serif;
+}
+
+.hc img {
+  width: 38px;
+  height: 38px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  flex: none;
+}
+
+.hc span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.hc small {
+  font-size: .74rem;
+  opacity: .7;
+}
+
+.hc b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gp {
+  width: 40px;
+  height: 40px;
+  border-radius: 0!important;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  box-shadow: var(--nb),0 8px #0006;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  padding: 0;
+  font: 700 1rem 'Poppins',sans-serif;
+}
+
+.gp.cur {
+  background: var(--gold);
+  animation: gpl 1.4s infinite;
+}
+
+.gp.done {
+  background: var(--mint);
+  color: #fff;
+}
+
+.gp.lk {
+  background: #8a8fa8;
+  color: #fff;
+}
+
+.gp.boss {
+  width: 46px;
+  height: 46px;
+  border-color: #7957D5;
+  background: var(--lav);
+}
+
+/* ------ nomes das regioes ------ */
+
+.gl {
+  background: var(--ink);
+  color: var(--cream);
+  border: 0;
+  border-radius: 0!important;
+  padding: 5px 12px;
+  font: 700 0.92rem 'Poppins',sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 0 0 3px var(--line),0 0 0 6px var(--violet);
+}
+
+.gl.lk {
+  background: #4a4468;
+  color: #cfc8e8;
+}
+
+.gl:hover {
+  background: var(--violet);
+}
+
+@keyframes gpl {
+  50% { box-shadow: var(--nb),0 8px #0006,0 0 0 12px #FFD16688; }
+}
+
+/* ------ personagem andando no planeta (clique para mover) ------ */
+body.mp .view {
+  animation: none;
+}
+
+.gpl {
+  margin-top: -50px;
+}
+
+.gpl-fl {
+  transform-origin: 50% 100%;
+}
